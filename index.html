@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HEIRR waiting list</title>
-<meta name="claude:search" content="A minimal waiting list page for HEIRR, one-of-a-kind jewellery painted by hand in enamel. Visitors pick gold or silver and a collection, leave their email and get a place number in line for the first small drop. A quiet white page with the wordmark, one headline, one email box and a wide painting of the sun over the sea at the bottom.">
-<meta name="description" content="One-of-a-kind jewellery, painted by hand in enamel. Join the HEIRR waiting list to get your place number and choose first when the drop opens.">
+<meta name="claude:search" content="A minimal waiting list page for HEIRR, one-of-a-kind jewellery painted by hand in enamel. Visitors pick gold or silver and a collection, leave their email and get first look at the first small drop. A quiet white page with the wordmark, one headline, one email box and a wide painting of the sun over the sea at the bottom.">
+<meta name="description" content="One-of-a-kind jewellery, painted by hand in enamel. Join the HEIRR waiting list to see every piece first and choose before anyone else.">
 <meta property="og:title" content="HEIRR · Made to be passed on.">
 <meta property="og:description" content="One-of-a-kind jewellery, painted by hand in enamel. Join the waiting list.">
 <meta property="og:image" content="img/sun-over-sea.jpg">
@@ -88,7 +88,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:2
 <main>
   <div class="box" id="joinbox">
     <h1>One-of-a-kind jewellery, painted by hand in enamel.</h1>
-    <p class="lead">Small drops, one of each. Join the waiting list to get your place number, see every piece first, and choose before anyone else.</p>
+    <p class="lead">Small drops, one of each. Join the waiting list to see every piece first and choose before anyone else.</p>
 
     <form id="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
       <input type="hidden" name="form-name" value="waitlist">
@@ -98,6 +98,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:2
           <legend>Preferred metal</legend>
           <input type="radio" id="m-gold" name="metal" value="Gold"><label for="m-gold"><i style="background:linear-gradient(135deg,#e2c271,#c99a3a)"></i>Gold</label>
           <input type="radio" id="m-silver" name="metal" value="Silver"><label for="m-silver"><i style="background:linear-gradient(135deg,#e6e8ea,#a9adb2)"></i>Silver</label>
+          <input type="radio" id="m-plated" name="metal" value="Gold-plated silver"><label for="m-plated"><i style="background:linear-gradient(135deg,#e2c271 50%,#c3c6ca 50%)"></i>Gold-plated silver</label>
         </fieldset>
         <fieldset class="pick">
           <legend>Preferred collection</legend>
@@ -114,11 +115,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:2
     </form>
 
     <div class="thanks" role="status">
-      <p class="tag" id="ptag">PLACE NO.</p>
-      <p class="num" id="pnum">—</p>
       <h2>You’re on the list.</h2>
-      <p id="pline">The list chooses first, in order of place number. We’ll write before the first drop opens.</p>
-      <p id="psample" hidden><em>Sample number shown in this preview.</em></p>
+      <p id="pline">You’ll see every piece first. We’ll write before the first drop opens.</p>
     </div>
 
     <p class="note">The first drop opens at the end of February 2027.</p>
@@ -161,13 +159,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:2
   const send = document.getElementById("send");
 
   const show = (n, sample) => {
-    if (n) {
-      document.getElementById("pnum").textContent = String(n).padStart(3, "0");
-    } else {
-      document.getElementById("pnum").hidden = true;
-      document.getElementById("ptag").hidden = true;
-    }
-    document.getElementById("psample").hidden = !sample;
     box.classList.add("joined");
   };
 
@@ -183,7 +174,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:2
     const metal = (form.querySelector('input[name="metal"]:checked') || {}).value;
     const collection = (form.querySelector('input[name="collection"]:checked') || {}).value;
     if (!metal || !collection) {
-      msg.textContent = !metal ? "Please choose gold or silver." : "Please choose a collection.";
+      msg.textContent = !metal ? "Please choose a metal." : "Please choose a collection.";
       return;
     }
     send.disabled = true;
