@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEIRR waiting list</title>
+<meta name="claude:search" content="A minimal waiting list page for HEIRR, one-of-a-kind jewellery painted by hand in enamel. Visitors pick gold or silver and a collection, leave their email and get a place number in line for the first small drop. A quiet white page with the wordmark, one headline, one email box and a wide painting of the sun over the sea at the bottom.">
+<meta name="description" content="One-of-a-kind jewellery, painted by hand in enamel. Join the HEIRR waiting list to get your place number and choose first when the drop opens.">
+<meta property="og:title" content="HEIRR · Made to be passed on.">
+<meta property="og:description" content="One-of-a-kind jewellery, painted by hand in enamel. Join the waiting list.">
+<meta property="og:image" content="img/sun-over-sea.jpg">
+<link rel="icon" href="img/symbol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#13253d);
+  --ink:light-dark(#1b1a17,#f6f3ec);
+  --soft:light-dark(#6b675e,#c9d6e2);
+  --line:light-dark(#e4ded1,#2c4f78);
+  --sea:#1f5f8b;--navy:#1b3f66;--gold:#c99a3a;--terra:#b5674a;--ochre:#d7a63c;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 "DM Sans",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100%;overflow-x:clip}
+a{color:inherit}
+header{text-align:center;padding:36px 16px 0;position:relative;min-height:clamp(120px,14vw,170px)}
+.mark b{display:block;font-weight:600;font-size:26px;letter-spacing:.04em}
+.city{font-family:"DM Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.4em;margin-right:-.4em;color:var(--gold)}
+main{flex:1;display:grid;place-items:center;padding:8px max(5vw,16px) 0}
+.box{width:100%;max-width:560px;text-align:center}
+h1{font-weight:500;font-size:clamp(34px,5.2vw,50px);line-height:1.05;margin:0 0 18px}
+.lead{color:var(--soft);margin:0 auto 34px;max-width:30em}
+form{display:grid;gap:12px}
+.send{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px;background:var(--bg)}
+.send:focus-within{border-color:var(--sea);box-shadow:0 0 0 3px light-dark(#1f5f8b22,#a8cbdd40)}
+input[type=email]{font:400 16px "DM Sans",sans-serif;min-height:46px;padding:0 18px;border:0;background:transparent;color:var(--ink);outline:none;width:100%}
+input::placeholder{color:light-dark(#9a958a,#8aa2bb)}
+button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;border:0;background:var(--sea);color:#fff;font:500 16px "DM Sans",sans-serif;cursor:pointer}
+button:hover{background:var(--navy)}
+button:disabled{opacity:.7;cursor:default}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+@media(max-width:460px){.send{grid-template-columns:minmax(0,1fr);border-radius:24px}button{width:100%}}
+.picks{display:grid;gap:14px;margin-bottom:6px}
+.pick{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.pick legend{float:left;width:100%;font-size:14px;color:var(--soft);margin-bottom:8px;padding:0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;font-weight:400;background:var(--bg)}
+.pick label i{width:12px;height:12px;border-radius:50%}
+.pick input:checked+label{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea);font-weight:500}
+.pick input:focus-visible+label{outline:2px solid var(--ochre);outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+.msg{font-size:15px;color:var(--terra);margin:0}
+.msg:empty{display:none}
+.note{font-size:14px;color:var(--soft);margin:18px auto 0;max-width:34em}
+.thanks{display:none}
+.joined form,.joined .lead,.joined h1{display:none}
+.joined .thanks{display:block}
+.thanks .tag{font-family:"DM Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.3em;color:var(--gold);margin:0}
+.thanks .num{font-size:clamp(72px,12vw,112px);font-weight:500;line-height:1;margin:8px 0 18px;color:var(--sea);font-variant-numeric:tabular-nums}
+.thanks h2{font-weight:500;font-size:26px;margin:0 0 10px}
+.thanks p:not(.num):not(.tag){color:var(--soft);margin:0 auto 8px;max-width:30em;font-size:16px}
+.strip{flex:none;display:block;width:100%;height:auto;aspect-ratio:2.6/1;object-fit:cover;object-position:50% 30%}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:24px 16px 26px;font-size:14px;color:var(--soft)}
+.sky{position:absolute;left:0;right:0;pointer-events:none;overflow:hidden;z-index:0}
+.sky.top{top:0;height:100%}
+.low{flex:none;position:relative;height:clamp(70px,10vw,110px)}
+.sky.bot{inset:0}
+.mark,main,.strip,footer{position:relative;z-index:1}
+.bird{position:absolute;left:0;width:var(--w);animation:fly var(--d) linear infinite;animation-delay:var(--o)}
+.bird span{display:block;width:var(--w);aspect-ratio:400/240;background:url(img/swallow-crayon.png) 0 0/600% 100% no-repeat;animation:glide calc(var(--d) / 5) ease-in-out infinite alternate,flap var(--f) steps(6) infinite;animation-delay:var(--o),0s}
+@keyframes fly{from{transform:translateX(-12vw)}to{transform:translateX(112vw)}}
+@keyframes flap{to{background-position:calc(var(--w) * -6) 0}}
+@keyframes glide{from{transform:translateY(-16px) rotate(-5deg)}to{transform:translateY(16px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.bird,.bird span{animation:none}.bird{transform:translateX(var(--x))}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="sky top" id="skyTop" aria-hidden="true"></div>
+  <div class="mark"><b>HEIRR</b><span class="city">CAIRO • MILANO</span></div>
+</header>
+
+<main>
+  <div class="box" id="joinbox">
+    <h1>One-of-a-kind jewellery, painted by hand in enamel.</h1>
+    <p class="lead">Small drops, one of each. Join the waiting list to get your place number, see every piece first, and choose before anyone else.</p>
+
+    <form id="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+      <input type="hidden" name="form-name" value="waitlist">
+      <p class="hp"><label>Leave this empty <input id="company" name="company" tabindex="-1" autocomplete="off"></label></p>
+      <div class="picks">
+        <fieldset class="pick">
+          <legend>Preferred metal</legend>
+          <input type="radio" id="m-gold" name="metal" value="Gold"><label for="m-gold"><i style="background:linear-gradient(135deg,#e2c271,#c99a3a)"></i>Gold</label>
+          <input type="radio" id="m-silver" name="metal" value="Silver"><label for="m-silver"><i style="background:linear-gradient(135deg,#e6e8ea,#a9adb2)"></i>Silver</label>
+        </fieldset>
+        <fieldset class="pick">
+          <legend>Preferred collection</legend>
+          <input type="radio" id="c-sky" name="collection" value="Sky"><label for="c-sky"><i style="background:#a8cbdd"></i>Sky</label>
+          <input type="radio" id="c-land" name="collection" value="Land"><label for="c-land"><i style="background:#6b7244"></i>Land</label>
+          <input type="radio" id="c-sea" name="collection" value="Sea"><label for="c-sea"><i style="background:#1f5f8b"></i>Sea</label>
+        </fieldset>
+      </div>
+      <div class="send">
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required>
+        <button type="submit" id="send">Join the list</button>
+      </div>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+
+    <div class="thanks" role="status">
+      <p class="tag" id="ptag">PLACE NO.</p>
+      <p class="num" id="pnum">—</p>
+      <h2>You’re on the list.</h2>
+      <p id="pline">The list chooses first, in order of place number. We’ll write before the first drop opens.</p>
+      <p id="psample" hidden><em>Sample number shown in this preview.</em></p>
+    </div>
+
+    <p class="note">The first drop opens at the end of February 2027.</p>
+  </div>
+</main>
+
+<div class="low"><div class="sky bot" id="skyBot" aria-hidden="true"></div></div>
+<img class="strip" src="img/sun-over-sea.jpg" alt="A painting of the sun rising over the sea, with swallows, a dove, lemons and olive branches" width="1672" height="941">
+<footer>
+  <span>Made to be passed on.</span>
+  <a href="https://instagram.com/heirbyraw">Instagram @heirbyraw</a>
+</footer>
+
+<script>
+{
+  // true only in the Claude preview, where the form has nowhere to send.
+  const PREVIEW = false;
+
+  // Where sign-ups go. Paste the Google Apps Script web app address here
+  // (see SETUP-PLACE-NUMBERS.md). Left empty, sign-ups go to Netlify Forms only.
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbz1xsJMiqkQjDpJsrJONdiDGs1ArdJ8TEBA_dvWrrvjKISJG41fbH6NhVHnRgsnSTDZRg/exec";
+
+  // Hand-drawn crayon swallows (6-frame sprite) flying in a band above the headline and one above the painting.
+  const birds = [
+    // band, top %, width px, seconds to cross, start offset, seconds per wingbeat
+    ["skyTop", 22, 44, 40, -6, .8],
+    ["skyTop", 56, 32, 50, -24, .7],
+    ["skyTop", 6, 26, 56, -38, .65],
+    ["skyBot", 24, 40, 44, -14, .75],
+    ["skyBot", 60, 28, 60, -42, .62]
+  ];
+  for (const id of ["skyTop", "skyBot"]) {
+    document.getElementById(id).innerHTML = birds.filter(b => b[0] === id).map(([, t, w, d, o, f], i) =>
+      `<div class="bird" style="top:${t}%;--w:${w}px;--d:${d}s;--o:${o}s;--f:${f}s;--x:${10 + i * 30}vw"><span></span></div>`).join("");
+  }
+
+  const form = document.getElementById("waitlist");
+  const box = document.getElementById("joinbox");
+  const msg = document.getElementById("msg");
+  const send = document.getElementById("send");
+
+  const show = (n, sample) => {
+    if (n) {
+      document.getElementById("pnum").textContent = String(n).padStart(3, "0");
+    } else {
+      document.getElementById("pnum").hidden = true;
+      document.getElementById("ptag").hidden = true;
+    }
+    document.getElementById("psample").hidden = !sample;
+    box.classList.add("joined");
+  };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    msg.textContent = "";
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.textContent = "Please check your email address.";
+      form.email.focus();
+      return;
+    }
+    const metal = (form.querySelector('input[name="metal"]:checked') || {}).value;
+    const collection = (form.querySelector('input[name="collection"]:checked') || {}).value;
+    if (!metal || !collection) {
+      msg.textContent = !metal ? "Please choose gold or silver." : "Please choose a collection.";
+      return;
+    }
+    send.disabled = true;
+    send.textContent = "Sending…";
+    try {
+      let n = 0;
+      if (PREVIEW) {
+        n = 27;
+      } else if (SHEET_URL) {
+        const r = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ email, metal, collection, company: form.company.value }) });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error || "failed");
+        n = j.position;
+      } else {
+        const body = new URLSearchParams(new FormData(form)).toString();
+        const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+        if (!r.ok) throw new Error(r.status);
+      }
+      form.reset();
+      show(n, PREVIEW);
+    } catch (err) {
+      msg.textContent = "Sorry, that didn’t go through. Please try again in a moment.";
+    } finally {
+      send.disabled = false;
+      send.textContent = "Join the list";
+    }
+  });
+}
+</script>
+</body>
+</html>
